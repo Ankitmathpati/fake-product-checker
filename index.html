@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScanGuard | Product Authenticity Verifier</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --success: #4cc9f0;
+            --danger: #f72585;
+            --warning: #f8961e;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --gradient: linear-gradient(135deg, #4361ee, #3a0ca3);
+            --shadow: 0 10px 20px rgba(0,0,0,0.1);
+            --radius: 12px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: var(--gradient);
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 1.8rem;
+        }
+        
+        .logo-icon {
+            background: white;
+            color: var(--primary);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 5px 10px;
+            border-radius: 20px;
+        }
+        
+        nav a:hover, nav a.active {
+            background: rgba(255,255,255,0.2);
+        }
+        
+        .hero {
+            padding: 4rem 0;
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            color: var(--gray);
+        }
+        
+        .scan-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 3rem 0;
+        }
+        
+        .method-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+            text-align: center;
+            border-top: 5px solid var(--primary);
+        }
+        
+        .method-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .method-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        
+        .method-card h3 {
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+        
+        .scanner-container {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .scanner-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .scanner-header h2 {
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .scanner-options {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.4);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .scanner-area {
+            border: 2px dashed var(--gray);
+            border-radius: var(--radius);
+            height: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        
+        .scanner-area.active {
+            border-color: var(--primary);
+        }
+        
+        .scanner-placeholder {
+            text-align: center;
+            color: var(--gray);
+            padding: 20px;
+        }
+        
+        .scanner-placeholder i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        
+        #video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+        
+        #canvas {
+            display: none;
+        }
+        
+        .scanner-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            display: none;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .scan-line {
+            position: absolute;
+            height: 3px;
+            width: 100%;
+            background: var(--primary);
+            top: 50%;
+            box-shadow: 0 0 10px var(--primary);
+            animation: scan 2s infinite linear;
+            display: none;
+        }
+        
+        @keyframes scan {
+            0% { top: 20%; }
+            50% { top: 80%; }
+            100% { top: 20%; }
+        }
+        
+        .upload-area {
+            border: 2px dashed var(--gray);
+            border-radius: var(--radius);
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1.5rem;
+            display: none;
+        }
+        
+        .upload-area:hover, .upload-area.dragover {
+            border-color: var(--primary);
+            background: rgba(67, 97, 238, 0.05);
+        }
+        
+        .upload-area i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        #image-preview {
+            max-width: 100%;
+            max-height: 300px;
+            display: none;
+            margin: 0 auto;
+            border-radius: var(--radius);
+        }
+        
+        .manual-input {
+            margin-top: 1.5rem;
+            display: none;
+        }
+        
+        .input-group {
+            display: flex;
+            gap: 10px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .input-group input {
+            flex: 1;
+            padding: 12px 20px;
+            border: 2px solid #e9ecef;
+            border-radius: 50px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .input-group input:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+        
+        .result-container {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .result-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .result-icon {
+            font-size: 2.5rem;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .authentic .result-icon {
+            background: rgba(76, 201, 240, 0.2);
+            color: var(--success);
+        }
+        
+        .fake .result-icon {
+            background: rgba(247, 37, 133, 0.2);
+            color: var(--danger);
+        }
+        
+        .unknown .result-icon {
+            background: rgba(248, 150, 30, 0.2);
+            color: var(--warning);
+        }
+        
+        .product-details {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 25px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .product-image {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            font-size: 3rem;
+            overflow: hidden;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .product-info h4 {
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+            font-size: 1.5rem;
+        }
+        
+        .verification-details {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: var(--radius);
+        }
+        
+        .verification-details h5 {
+            margin-bottom: 1rem;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .verification-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .verification-item:last-child {
+            border-bottom: none;
+        }
+        
+        .history-container {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+        
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .history-list {
+            display: grid;
+            gap: 15px;
+        }
+        
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            border: 1px solid #e9ecef;
+            border-radius: var(--radius);
+            transition: all 0.3s;
+        }
+        
+        .history-item:hover {
+            background: #f8f9fa;
+            transform: translateX(5px);
+        }
+        
+        .history-product {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .history-product img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 8px;
+            background: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        .history-status {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .status-authentic {
+            background: rgba(76, 201, 240, 0.2);
+            color: var(--success);
+        }
+        
+        .status-fake {
+            background: rgba(247, 37, 133, 0.2);
+            color: var(--danger);
+        }
+        
+        .status-unknown {
+            background: rgba(248, 150, 30, 0.2);
+            color: var(--warning);
+        }
+        
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 0 1.5rem;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h4 {
+            margin-bottom: 1.2rem;
+            color: white;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-section h4::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--primary);
+        }
+        
+        .footer-section p, .footer-section a {
+            color: #adb5bd;
+            margin-bottom: 0.8rem;
+            display: block;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: white;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 1rem;
+        }
+        
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid #495057;
+            color: #adb5bd;
+            font-size: 0.9rem;
+        }
+        
+        .method-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .method-tab {
+            padding: 10px 20px;
+            background: #f8f9fa;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .method-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 15px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .scanner-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .scanner-options {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .input-group {
+                flex-direction: column;
+            }
+            
+            .product-details {
+                grid-template-columns: 1fr;
+            }
+            
+            .product-image {
+                justify-self: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <span>ScanGuard</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="active">Home</a></li>
+                        <li><a href="#">How It Works</a></li>
+                        <li><a href="#">Database</a></li>
+                        <li><a href="#">Report Fake</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Verify Product Authenticity in Seconds</h1>
+            <p>Scan barcodes using your camera or upload images to detect counterfeit products and protect yourself from fraud.</p>
+            
+            <div class="scan-methods">
+                <div class="method-card">
+                    <div class="method-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <h3>Camera Scan</h3>
+                    <p>Use your device's camera to scan barcodes in real-time with our advanced detection technology.</p>
+                </div>
+                
+                <div class="method-card">
+                    <div class="method-icon">
+                        <i class="fas fa-file-image"></i>
+                    </div>
+                    <h3>Image Upload</h3>
+                    <p>Upload an image containing a barcode and let our system analyze it for authenticity verification.</p>
+                </div>
+                
+                <div class="method-card">
+                    <div class="method-icon">
+                        <i class="fas fa-keyboard"></i>
+                    </div>
+                    <h3>Manual Entry</h3>
+                    <p>Type the barcode number manually for quick verification when scanning isn't possible.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="scanner-container">
+            <div class="scanner-header">
+                <h2><i class="fas fa-qrcode"></i> Product Scanner</h2>
+                <div class="scanner-options">
+                    <button class="btn btn-outline" id="toggleCamera">
+                        <i class="fas fa-sync-alt"></i>
+                        <span>Switch Camera</span>
+                    </button>
+                    <button class="btn btn-outline" id="toggleFlash">
+                        <i class="fas fa-lightbulb"></i>
+                        <span>Flash</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="method-tabs">
+                <div class="method-tab active" data-method="camera">Camera Scan</div>
+                <div class="method-tab" data-method="upload">Image Upload</div>
+                <div class="method-tab" data-method="manual">Manual Entry</div>
+            </div>
+            
+            <div class="scanner-area" id="scannerArea">
+                <div class="scanner-placeholder" id="scannerPlaceholder">
+                    <i class="fas fa-camera"></i>
+                    <h3>Click "Start Scanning" to activate camera</h3>
+                    <p>Position the barcode within the frame for automatic detection</p>
+                </div>
+                <video id="video" playsinline></video>
+                <canvas id="canvas"></canvas>
+                <div class="scan-line" id="scanLine"></div>
+                <div class="scanner-overlay" id="scannerOverlay">
+                    <div class="spinner"></div>
+                    <h3>Scanning Barcode...</h3>
+                    <p>Please hold steady for accurate detection</p>
+                </div>
+            </div>
+            
+            <div class="upload-area" id="uploadArea">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <h3>Upload Barcode Image</h3>
+                <p>Drag & drop an image or click to browse</p>
+                <input type="file" id="fileInput" accept="image/*" style="display: none;">
+                <img id="image-preview" alt="Barcode preview">
+            </div>
+            
+            <div class="manual-input" id="manualInput">
+                <p>Enter the barcode number manually:</p>
+                <div class="input-group">
+                    <input type="text" id="barcodeInput" placeholder="Enter product barcode">
+                    <button class="btn btn-primary" id="checkBarcode">
+                        <i class="fas fa-check"></i>
+                        <span>Verify</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 1.5rem;">
+                <button class="btn btn-primary" id="startScanning">
+                    <i class="fas fa-play"></i>
+                    <span>Start Scanning</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="result-container" id="resultContainer">
+            <!-- Results will be dynamically inserted here -->
+        </section>
+
+        <section class="history-container" id="history">
+            <div class="history-header">
+                <h2><i class="fas fa-history"></i> Scan History</h2>
+                <button class="btn btn-outline" id="clearHistory">
+                    <i class="fas fa-trash"></i>
+                    <span>Clear History</span>
+                </button>
+            </div>
+            <div class="history-list" id="historyList">
+                <!-- History items will be dynamically added here -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About ScanGuard</h4>
+                    <p>We're committed to fighting product counterfeiting through advanced verification technology and consumer education.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="#">How It Works</a>
+                    <a href="#">Verified Brands</a>
+                    <a href="#">Report Counterfeit</a>
+                    <a href="#">Safety Tips</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <a href="#">Help Center</a>
+                    <a href="#">Contact Us</a>
+                    <a href="#">API Documentation</a>
+                    <a href="#">Status</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-envelope"></i> support@scanguard.com</p>
+                    <p><i class="fas fa-phone"></i> +1 (800) 123-4567</p>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Security Ave, Tech City</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 ScanGuard. All rights reserved. | Protecting Consumers from Counterfeits</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const startScanningBtn = document.getElementById('startScanning');
+        const toggleCameraBtn = document.getElementById('toggleCamera');
+        const toggleFlashBtn = document.getElementById('toggleFlash');
+        const checkBarcodeBtn = document.getElementById('checkBarcode');
+        const scannerArea = document.getElementById('scannerArea');
+        const scannerPlaceholder = document.getElementById('scannerPlaceholder');
+        const video = document.getElementById('video');
+        const canvas = document.getElementById('canvas');
+        const scanLine = document.getElementById('scanLine');
+        const scannerOverlay = document.getElementById('scannerOverlay');
+        const barcodeInput = document.getElementById('barcodeInput');
+        const resultContainer = document.getElementById('resultContainer');
+        const historyList = document.getElementById('historyList');
+        const clearHistoryBtn = document.getElementById('clearHistory');
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const imagePreview = document.getElementById('image-preview');
+        const manualInput = document.getElementById('manualInput');
+        const methodTabs = document.querySelectorAll('.method-tab');
+
+        // State variables
+        let isScanning = false;
+        let currentStream = null;
+        let facingMode = 'environment';
+        let scanHistory = JSON.parse(localStorage.getItem('scanHistory')) || [];
+        let currentMethod = 'camera';
+
+        // Initialize the page
+        function init() {
+            renderHistory();
+            
+            // Event listeners
+            startScanningBtn.addEventListener('click', toggleScanning);
+            toggleCameraBtn.addEventListener('click', switchCamera);
+            toggleFlashBtn.addEventListener('click', toggleFlash);
+            checkBarcodeBtn.addEventListener('click', checkManualBarcode);
+            clearHistoryBtn.addEventListener('click', clearHistory);
+            
+            // Method tabs
+            methodTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    methodTabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    currentMethod = tab.dataset.method;
+                    switchMethod(currentMethod);
+                });
+            });
+            
+            // Upload area events
+            uploadArea.addEventListener('click', () => fileInput.click());
+            fileInput.addEventListener('change', handleImageUpload);
+            
+            // Drag and drop for upload
+            uploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadArea.classList.add('dragover');
+            });
+            
+            uploadArea.addEventListener('dragleave', () => {
+                uploadArea.classList.remove('dragover');
+            });
+            
+            uploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadArea.classList.remove('dragover');
+                if (e.dataTransfer.files.length) {
+                    fileInput.files = e.dataTransfer.files;
+                    handleImageUpload();
+                }
+            });
+            
+            // Allow Enter key for manual barcode input
+            barcodeInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    checkManualBarcode();
+                }
+            });
+            
+            // Initialize with camera method
+            switchMethod('camera');
+        }
+
+        // Switch between scanning methods
+        function switchMethod(method) {
+            // Hide all method areas
+            scannerArea.style.display = 'none';
+            uploadArea.style.display = 'none';
+            manualInput.style.display = 'none';
+            
+            // Stop camera if active
+            if (isScanning && method !== 'camera') {
+                stopScanning();
+            }
+            
+            // Show selected method
+            if (method === 'camera') {
+                scannerArea.style.display = 'flex';
+                startScanningBtn.style.display = 'inline-flex';
+            } else if (method === 'upload') {
+                uploadArea.style.display = 'block';
+                startScanningBtn.style.display = 'none';
+            } else if (method === 'manual') {
+                manualInput.style.display = 'block';
+                startScanningBtn.style.display = 'none';
+            }
+        }
+
+        // Toggle scanning state
+        function toggleScanning() {
+            if (isScanning) {
+                stopScanning();
+            } else {
+                startScanning();
+            }
+        }
+
+        // Start the camera and scanning process
+        function startScanning() {
+            if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+                const constraints = {
+                    video: { 
+                        facingMode: facingMode,
+                        width: { ideal: 1280 },
+                        height: { ideal: 720 }
+                    },
+                    audio: false
+                };
+                
+                navigator.mediaDevices.getUserMedia(constraints)
+                    .then(function(stream) {
+                        currentStream = stream;
+                        video.srcObject = stream;
+                        video.play();
+                        
+                        // Update UI
+                        scannerPlaceholder.style.display = 'none';
+                        video.style.display = 'block';
+                        scanLine.style.display = 'block';
+                        scannerArea.classList.add('active');
+                        startScanningBtn.innerHTML = '<i class="fas fa-stop"></i><span>Stop Scanning</span>';
+                        isScanning = true;
+                        
+                        // In a real implementation, we would use a barcode scanning library here
+                        // For this demo, we'll simulate scanning after a delay
+                        simulateBarcodeScan();
+                    })
+                    .catch(function(error) {
+                        console.error('Error accessing camera:', error);
+                        alert('Unable to access camera. Please check permissions and try again.');
+                    });
+            } else {
+                alert('Your browser does not support camera access.');
+            }
+        }
+
+        // Stop the camera and scanning process
+        function stopScanning() {
+            if (currentStream) {
+                currentStream.getTracks().forEach(track => track.stop());
+                currentStream = null;
+            }
+            
+            // Update UI
+            video.style.display = 'none';
+            scanLine.style.display = 'none';
+            scannerArea.classList.remove('active');
+            scannerPlaceholder.style.display = 'flex';
+            startScanningBtn.innerHTML = '<i class="fas fa-play"></i><span>Start Scanning</span>';
+            isScanning = false;
+        }
+
+        // Switch between front and rear cameras
+        function switchCamera() {
+            if (isScanning) {
+                stopScanning();
+                facingMode = facingMode === 'environment' ? 'user' : 'environment';
+                setTimeout(startScanning, 500);
+            } else {
+                facingMode = facingMode === 'environment' ? 'user' : 'environment';
+            }
+        }
+
+        // Toggle flash (simulated for demo)
+        function toggleFlash() {
+            alert('Flash functionality would be implemented with a device-specific API');
+        }
+
+        // Handle image upload for barcode scanning
+        function handleImageUpload() {
+            const file = fileInput.files[0];
+            if (file) {
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    imagePreview.src = e.target.result;
+                    imagePreview.style.display = 'block';
+                    
+                    // Show scanning overlay
+                    scannerOverlay.style.display = 'flex';
+                    
+                    // Simulate processing delay
+                    setTimeout(() => {
+                        // In a real app, we would process the image to detect barcode
+                        const barcode = generateRandomBarcode();
+                        processBarcode(barcode, e.target.result);
+                        
+                        // Hide scanning overlay
+                        scannerOverlay.style.display = 'none';
+                    }, 2000);
+                };
+                
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Check barcode entered manually
+        function checkManualBarcode() {
+            const barcode = barcodeInput.value.trim();
+            if (barcode) {
+                processBarcode(barcode);
+                barcodeInput.value = '';
+            } else {
+                alert('Please enter a barcode');
+            }
+        }
+
+        // Simulate barcode scanning (for demo purposes)
+        function simulateBarcodeScan() {
+            // In a real implementation, this would use a barcode scanning library
+            // For demo, we'll randomly generate a barcode after a delay
+            setTimeout(() => {
+                if (isScanning) {
+                    const barcode = generateRandomBarcode();
+                    processBarcode(barcode);
+                    
+                    // Continue scanning
+                    setTimeout(simulateBarcodeScan, 3000);
+                }
+            }, 3000);
+        }
+
+        // Generate a random barcode for demo
+        function generateRandomBarcode() {
+            // Generate a 13-digit barcode
+            let barcode = '';
+            for (let i = 0; i < 13; i++) {
+                barcode += Math.floor(Math.random() * 10);
+            }
+            return barcode;
+        }
+
+        // Process the scanned or entered barcode
+        function processBarcode(barcode, imageSrc = null) {
+            // In a real implementation, this would query a product database
+            // For demo, we'll generate random product data
+            const productData = generateProductData(barcode, imageSrc);
+            
+            // Display results
+            displayResults(productData);
+            
+            // Add to history
+            addToHistory(productData);
+            
+            // Stop scanning if active
+            if (isScanning) {
+                stopScanning();
+            }
+        }
+
+        // Generate random product data for demo
+        function generateProductData(barcode, imageSrc = null) {
+            const brands = ['Nike', 'Adidas', 'Apple', 'Samsung', 'Sony', 'LG', 'Philips', 'Dell', 'HP', 'Canon'];
+            const products = [
+                'Wireless Earbuds', 'Smartphone', 'Laptop', 'Smart Watch', 'Tablet', 
+                'Headphones', 'Camera', 'Speaker', 'Monitor', 'Keyboard'
+            ];
+            const categories = ['Electronics', 'Clothing', 'Footwear', 'Accessories', 'Home Appliances'];
+            
+            const brand = brands[Math.floor(Math.random() * brands.length)];
+            const product = products[Math.floor(Math.random() * products.length)];
+            const category = categories[Math.floor(Math.random() * categories.length)];
+            
+            // Random authenticity (80% chance of authentic, 15% fake, 5% unknown)
+            const authenticityRand = Math.random();
+            let authenticity, status;
+            
+            if (authenticityRand < 0.8) {
+                authenticity = 'authentic';
+                status = 'Authentic Product';
+            } else if (authenticityRand < 0.95) {
+                authenticity = 'fake';
+                status = 'Counterfeit Product';
+            } else {
+                authenticity = 'unknown';
+                status = 'Verification Inconclusive';
+            }
+            
+            return {
+                barcode: barcode,
+                name: `${brand} ${product}`,
+                brand: brand,
+                category: category,
+                authenticity: authenticity,
+                status: status,
+                image: imageSrc,
+                timestamp: new Date().toISOString()
+            };
+        }
+
+        // Display the verification results
+        function displayResults(productData) {
+            // Determine result class based on authenticity
+            let resultClass = '';
+            let resultIcon = '';
+            let statusColor = '';
+            
+            if (productData.authenticity === 'authentic') {
+                resultClass = 'authentic';
+                resultIcon = '<i class="fas fa-check-circle"></i>';
+                statusColor = 'var(--success)';
+            } else if (productData.authenticity === 'fake') {
+                resultClass = 'fake';
+                resultIcon = '<i class="fas fa-times-circle"></i>';
+                statusColor = 'var(--danger)';
+            } else {
+                resultClass = 'unknown';
+                resultIcon = '<i class="fas fa-question-circle"></i>';
+                statusColor = 'var(--warning)';
+            }
+            
+            // Create result HTML
+            const resultHTML = `
+                <div class="result-header">
+                    <div class="result-icon ${resultClass}">
+                        ${resultIcon}
+                    </div>
+                    <div>
+                        <h3 style="color: ${statusColor}">${productData.status}</h3>
+                        <p>Scanned on ${new Date(productData.timestamp).toLocaleString()}</p>
+                    </div>
+                </div>
+                <div class="product-details">
+                    <div class="product-image">
+                        ${productData.image ? `<img src="${productData.image}" alt="${productData.name}">` : '<i class="fas fa-cube"></i>'}
+                    </div>
+                    <div class="product-info">
+                        <h4>${productData.name}</h4>
+                        <p><strong>Brand:</strong> ${productData.brand}</p>
+                        <p><strong>Category:</strong> ${productData.category}</p>
+                        <p><strong>Barcode:</strong> ${productData.barcode}</p>
+                        <p><strong>Verification Date:</strong> ${new Date().toLocaleDateString()}</p>
+                    </div>
+                </div>
+                <div class="verification-details">
+                    <h5><i class="fas fa-clipboard-check"></i> Verification Details</h5>
+                    <div class="verification-item">
+                        <span>Barcode Database Match</span>
+                        <span>${productData.authenticity === 'authentic' ? '<i class="fas fa-check" style="color: var(--success)"></i> Verified' : 
+                                 productData.authenticity === 'fake' ? '<i class="fas fa-times" style="color: var(--danger)"></i> No match' : 
+                                 '<i class="fas fa-exclamation-triangle" style="color: var(--warning)"></i> Partial match'}</span>
+                    </div>
+                    <div class="verification-item">
+                        <span>Security Features</span>
+                        <span>${productData.authenticity === 'authentic' ? '<i class="fas fa-check" style="color: var(--success)"></i> Present' : 
+                                 productData.authenticity === 'fake' ? '<i class="fas fa-times" style="color: var(--danger)"></i> Missing' : 
+                                 '<i class="fas fa-question" style="color: var(--warning)"></i> Unable to verify'}</span>
+                    </div>
+                    <div class="verification-item">
+                        <span>Manufacturer Registration</span>
+                        <span>${productData.authenticity === 'authentic' ? '<i class="fas fa-check" style="color: var(--success)"></i> Registered' : 
+                                 productData.authenticity === 'fake' ? '<i class="fas fa-times" style="color: var(--danger)"></i> Not registered' : 
+                                 '<i class="fas fa-question" style="color: var(--warning)"></i> Unknown'}</span>
+                    </div>
+                    <div class="verification-item">
+                        <span>Reported Counterfeits</span>
+                        <span>${productData.authenticity === 'authentic' ? '<i class="fas fa-times" style="color: var(--success)"></i> No reports' : 
+                                 productData.authenticity === 'fake' ? '<i class="fas fa-exclamation-triangle" style="color: var(--danger)"></i> Multiple reports' : 
+                                 '<i class="fas fa-question" style="color: var(--warning)"></i> No data'}</span>
+                    </div>
+                </div>
+            `;
+            
+            // Update result container
+            resultContainer.innerHTML = resultHTML;
+            resultContainer.style.display = 'block';
+            
+            // Scroll to results
+            resultContainer.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Add scan to history
+        function addToHistory(productData) {
+            // Add to beginning of array
+            scanHistory.unshift(productData);
+            
+            // Keep only last 20 scans
+            if (scanHistory.length > 20) {
+                scanHistory = scanHistory.slice(0, 20);
+            }
+            
+            // Save to localStorage
+            localStorage.setItem('scanHistory', JSON.stringify(scanHistory));
+            
+            // Update UI
+            renderHistory();
+        }
+
+        // Render scan history
+        function renderHistory() {
+            historyList.innerHTML = '';
+            
+            if (scanHistory.length === 0) {
+                historyList.innerHTML = '<p style="text-align: center; padding: 2rem; color: var(--gray)">No scan history yet. Start scanning products to build your history.</p>';
+                return;
+            }
+            
+            scanHistory.forEach(item => {
+                const historyItem = document.createElement('div');
+                historyItem.className = 'history-item';
+                
+                let statusClass, statusText;
+                if (item.authenticity === 'authentic') {
+                    statusClass = 'status-authentic';
+                    statusText = 'Authentic';
+                } else if (item.authenticity === 'fake') {
+                    statusClass = 'status-fake';
+                    statusText = 'Counterfeit';
+                } else {
+                    statusClass = 'status-unknown';
+                    statusText = 'Unknown';
+                }
+                
+                historyItem.innerHTML = `
+                    <div class="history-product">
+                        <div>
+                            ${item.image ? `<img src="${item.image}" alt="${item.name}">` : '<i class="fas fa-cube"></i>'}
+                        </div>
+                        <div>
+                            <h4>${item.name}</h4>
+                            <p>${item.barcode} • ${new Date(item.timestamp).toLocaleDateString()}</p>
+                        </div>
+                    </div>
+                    <div class="history-status ${statusClass}">${statusText}</div>
+                `;
+                
+                historyList.appendChild(historyItem);
+            });
+        }
+
+        // Clear scan history
+        function clearHistory() {
+            if (confirm('Are you sure you want to clear your scan history?')) {
+                scanHistory = [];
+                localStorage.setItem('scanHistory', JSON.stringify(scanHistory));
+                renderHistory();
+            }
+        }
+
+        // Initialize the application when the page loads
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
